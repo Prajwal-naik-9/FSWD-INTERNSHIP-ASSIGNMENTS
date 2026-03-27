@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My First Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(180deg,#0f2027,#203a43,#2c5364);
+color:#eaeaea;
+}
+
+/* HERO SECTION */
+
+.hero{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:80px 10%;
+min-height:80vh;
+}
+
+.hero-text{
+max-width:500px;
+}
+
+.hero h1{
+font-size:42px;
+margin-bottom:10px;
+}
+
+.hero p{
+line-height:1.7;
+margin-bottom:20px;
+}
+
+.hero button{
+padding:12px 22px;
+border:none;
+background:#9be7ff;
+color:#000;
+font-weight:500;
+border-radius:6px;
+cursor:pointer;
+}
+
+.hero button:hover{
+opacity:0.85;
+}
+
+.hero img{
+width:260px;
+border-radius:50%;
+box-shadow:0 15px 40px rgba(0,0,0,0.6);
+}
+
+/* MAIN CONTENT */
+
+.container{
+max-width:900px;
+margin:auto;
+padding:50px 25px;
+}
+
+section{
+margin-bottom:50px;
+}
+
+h2{
+color:#9be7ff;
+margin-bottom:15px;
+}
+
+p{
+line-height:1.8;
+}
+
+ul{
+padding-left:18px;
+}
+
+li{
+margin:8px 0;
+}
+
+a{
+color:#9be7ff;
+text-decoration:none;
+}
+
+a:hover{
+text-decoration:underline;
+}
+
+footer{
+text-align:center;
+margin-top:60px;
+opacity:0.6;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width:768px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+}
+
+.hero img{
+margin-top:30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO SECTION -->
+
+<div class="hero">
+
+<div class="hero-text">
+<h1>Prajwal Naik</h1>
+<p>Aspiring Full Stack Web Developer passionate about web design, creativity, and building immersive digital experiences.</p>
+
+<button>Explore My Work</button>
+</div>
+
+<img src="profile.png" alt="Profile Photo">
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+<section>
+<h2>About Me</h2>
+<p>
+I am a student learning web development and building my first personal website.
+I enjoy creativity, technology, and combining design with code.
+</p>
+</section>
+
+<section>
+<h2>Learning</h2>
+<ul>
+<li>HTML, CSS, and JavaScript fundamentals</li>
+<li>Full Stack Web Development basics</li>
+<li>Graphic and Web Designing</li>
+<li>Drawing and animation</li>
+</ul>
+</section>
+
+<section>
+<h2>Studies</h2>
+<ul>
+<li>Computer Science / Information Technology student</li>
+<li>Learning through projects and assignments</li>
+</ul>
+</section>
+
+<section>
+<h2>Achievements</h2>
+<ul>
+<li>Created and styled a personal website</li>
+<li>Applied CSS for layout, fonts, and colors</li>
+</ul>
+</section>
+
+<section>
+<h2>Interests</h2>
+<ul>
+<li>Drawing and Animation</li>
+<li>Gaming</li>
+<li>Graphic Designing</li>
+<li>Web Designing</li>
+</ul>
+</section>
+
+<section>
+<h2>Links</h2>
+<a href="https://github.com/" target="_blank">GitHub</a><br>
+<a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
+</section>
+
+<footer>
+© 2026 Prajwal Naik
+</footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Form</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#667eea,#764ba2);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:350px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+.input-group{
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:14px;
+}
+
+input:focus{
+outline:none;
+border-color:#667eea;
+}
+
+.error{
+color:red;
+font-size:13px;
+}
+
+.success{
+color:green;
+font-size:14px;
+text-align:center;
+margin-top:10px;
+}
+
+button{
+width:100%;
+padding:10px;
+border:none;
+background:#667eea;
+color:white;
+font-size:16px;
+border-radius:5px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#5563d1;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Registration Form</h2>
+
+<form id="form">
+
+<div class="input-group">
+<input type="text" id="name" placeholder="Full Name">
+<div class="error" id="nameError"></div>
+</div>
+
+<div class="input-group">
+<input type="email" id="email" placeholder="Email">
+<div class="error" id="emailError"></div>
+</div>
+
+<div class="input-group">
+<input type="password" id="password" placeholder="Password">
+<div class="error" id="passwordError"></div>
+</div>
+
+<button type="submit">Submit</button>
+
+<div class="success" id="successMsg"></div>
+
+</form>
+
+</div>
+
+<script>
+
+const form = document.getElementById("form");
+
+form.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let name = document.getElementById("name").value.trim();
+let email = document.getElementById("email").value.trim();
+let password = document.getElementById("password").value.trim();
+
+let nameError = document.getElementById("nameError");
+let emailError = document.getElementById("emailError");
+let passwordError = document.getElementById("passwordError");
+let successMsg = document.getElementById("successMsg");
+
+nameError.textContent = "";
+emailError.textContent = "";
+passwordError.textContent = "";
+successMsg.textContent = "";
+
+let valid = true;
+
+if(name === ""){
+nameError.textContent = "Name is required";
+valid = false;
+}
+
+if(!email.includes("@")){
+emailError.textContent = "Enter valid email";
+valid = false;
+}
+
+if(password.length < 6){
+passwordError.textContent = "Password must be at least 6 characters";
+valid = false;
+}
+
+if(valid){
+successMsg.textContent = "Form submitted successfully!";
+form.reset();
+}
+
+});
+
+</script>
+
+</body>
+</html>

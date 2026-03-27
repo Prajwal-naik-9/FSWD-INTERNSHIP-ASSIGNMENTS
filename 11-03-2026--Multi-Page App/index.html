@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prajwal's Premium Portfolio</title>
+
+    <!-- React & Babel -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+
+    <!-- React Router -->
+    <script src="https://unpkg.com/@remix-run/router@1.21.0/dist/router.umd.min.js"></script>
+    <script src="https://unpkg.com/react-router@6.28.0/dist/umd/react-router.development.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.28.0/dist/umd/react-router-dom.development.js"></script>
+
+    <!-- Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+            color: #eaeaea;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        nav a {
+            color: #9be7ff;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+        }
+
+        .page-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 50px 35px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #ffffff;
+            border-bottom: 3px solid #9be7ff;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 300;
+            color: #9be7ff;
+            margin-bottom: 30px;
+        }
+
+        h3 {
+            color: #9be7ff;
+            margin-top: 30px;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #f0f0f0;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            background: rgba(255, 255, 255, 0.07);
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            border-radius: 12px;
+            border-left: 4px solid #9be7ff;
+            font-size: 1rem;
+        }
+
+        .hero-img {
+            width: 180px;
+            border-radius: 50%;
+            margin-top: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+
+        .contact-item {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .contact-item strong {
+            color: #9be7ff;
+            display: inline-block;
+            width: 100px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #9be7ff;
+            color: #000;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        @media (max-width: 768px) {
+            .page-container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 10px 12px;
+                font-size: 0.95rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.1rem;
+            }
+
+            .hero-img {
+                width: 140px;
+            }
+
+            .contact-item strong {
+                width: auto;
+                display: block;
+                margin-bottom: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { HashRouter, Routes, Route, Link } = window.ReactRouterDOM;
+
+        function Home() {
+            return (
+                <div className="page-container" style={{textAlign: "center"}}>
+                    <h1>Prajwal Naik</h1>
+                    <h2>Aspiring Full Stack Web Developer</h2>
+                    <img src="profile.png" alt="Profile" className="hero-img" />
+                    <p style={{maxWidth: "650px", margin: "25px auto 0"}}>
+                        Welcome to my personal multi-page portfolio website built using React Router.
+                        I am passionate about web development, creativity, graphic design, gaming,
+                        and building immersive digital experiences.
+                    </p>
+                    <a href="#/about" className="btn">Explore More</a>
+                </div>
+            );
+        }
+
+        function About() {
+            return (
+                <div className="page-container">
+                    <h1>About Me</h1>
+                    <p>
+                        I am a student with a strong interest in web development, creativity, and technology.
+                        I enjoy combining design and coding to create clean and attractive user experiences.
+                    </p>
+
+                    <h3>Learning</h3>
+                    <ul>
+                        <li>HTML, CSS, and JavaScript fundamentals</li>
+                        <li>Full Stack Web Development (Basics)</li>
+                        <li>Graphic and Web Designing</li>
+                        <li>Drawing and Animation</li>
+                    </ul>
+
+                    <h3>Studies</h3>
+                    <ul>
+                        <li>Computer Science / Information Technology student</li>
+                        <li>Learning through practical assignments and projects</li>
+                    </ul>
+
+                    <h3>Achievements</h3>
+                    <ul>
+                        <li>Created my first personal website</li>
+                        <li>Styled webpages using CSS creatively</li>
+                        <li>Built a responsive hero section using Flexbox</li>
+                    </ul>
+
+                    <h3>Interests</h3>
+                    <ul>
+                        <li>Gaming (all genres)</li>
+                        <li>Drawing and Animation</li>
+                        <li>Graphic Designing</li>
+                        <li>Web Designing</li>
+                    </ul>
+                </div>
+            );
+        }
+
+        function Contact() {
+            return (
+                <div className="page-container">
+                    <h1>Contact</h1>
+                    <p>
+                        Feel free to connect with me for collaboration, projects, or learning opportunities.
+                    </p>
+
+                    <div style={{marginTop: "35px"}}>
+                        <div className="contact-item"><strong>Email:</strong> prajwalcnaik069@gmail.com.com</div>
+                        <div className="contact-item"><strong>Phone:</strong> +91 7795135938</div>
+                        <div className="contact-item"><strong>GitHub:</strong> github.com/prajwalnaik</div>
+                        <div className="contact-item"><strong>LinkedIn:</strong> linkedin.com/in/prajwalnaik</div>
+                    </div>
+                </div>
+            );
+        }
+
+        function App() {
+            return (
+                <HashRouter>
+                    <nav>
+                        <Link to="/">Home</Link>
+                        <Link to="/about">About</Link>
+                        <Link to="/contact">Contact</Link>
+                    </nav>
+
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/about" element={<About />} />
+                        <Route path="/contact" element={<Contact />} />
+                    </Routes>
+                </HashRouter>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

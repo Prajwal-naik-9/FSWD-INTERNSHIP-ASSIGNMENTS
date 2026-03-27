@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Signup Form</title>
+
+  <!-- React + Babel -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #ffffff;
+    }
+
+    .signup-wrapper {
+      width: 100%;
+      max-width: 1000px;
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .left-panel {
+      flex: 1;
+      padding: 50px 40px;
+      background: linear-gradient(160deg, rgba(155, 231, 255, 0.12), rgba(255, 255, 255, 0.03));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .left-panel h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .left-panel p {
+      color: #dbefff;
+      line-height: 1.8;
+      font-size: 1rem;
+      max-width: 420px;
+    }
+
+    .feature-list {
+      margin-top: 30px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-list li {
+      margin-bottom: 14px;
+      color: #ccefff;
+      font-size: 0.95rem;
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #9be7ff;
+      font-weight: bold;
+    }
+
+    .form-panel {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.95);
+      color: #1b2b34;
+      padding: 45px 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-card {
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .form-card h2 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.9rem;
+      color: #0f2027;
+    }
+
+    .form-subtitle {
+      color: #5f6f7a;
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #203a43;
+      font-size: 0.95rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid #d7dee3;
+      outline: none;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+      background: #f8fbfc;
+    }
+
+    input:focus {
+      border-color: #2c5364;
+      box-shadow: 0 0 0 3px rgba(44, 83, 100, 0.12);
+      background: #ffffff;
+    }
+
+    .error {
+      color: #e74c3c;
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+
+    .strength-track {
+      width: 100%;
+      height: 7px;
+      background: #e5eaee;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .strength-bar {
+      height: 100%;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: #6b7b86;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .strength-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #203a43, #2c5364);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 10px;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 20px rgba(44, 83, 100, 0.25);
+    }
+
+    .submit-btn:hover:enabled {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .submit-btn:disabled {
+      background: #b8c4cc;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: #6b7b86;
+    }
+
+    @media (max-width: 900px) {
+      .signup-wrapper {
+        flex-direction: column;
+      }
+
+      .left-panel,
+      .form-panel {
+        width: 100%;
+      }
+
+      .left-panel {
+        padding: 35px 28px;
+      }
+
+      .form-panel {
+        padding: 35px 22px;
+      }
+
+      .left-panel h1 {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .form-card h2 {
+        font-size: 1.6rem;
+      }
+
+      .left-panel h1 {
+        font-size: 1.6rem;
+      }
+
+      .left-panel p,
+      .feature-list li {
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    function SignupForm() {
+      const [email, setEmail] = React.useState("");
+      const [password, setPassword] = React.useState("");
+
+      const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const showEmailError = email.length > 0 && !isEmailValid;
+
+      let strength = 0;
+      if (password.length >= 6) strength++;
+      if (/[A-Z]/.test(password)) strength++;
+      if (/[0-9]/.test(password)) strength++;
+
+      const strengthColors = ["transparent", "#e74c3c", "#f1c40f", "#2ecc71"];
+      const strengthText = ["", "Weak", "Medium", "Strong"];
+      const barWidth = password.length === 0 ? "0%" : `${(strength / 3) * 100}%`;
+
+      const isFormValid = isEmailValid && strength === 3;
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        alert(`Welcome! Account created for ${email}`);
+      };
+
+      return (
+        <div className="signup-wrapper">
+          <div className="left-panel">
+            <h1>Join My Creative Space</h1>
+            <p>
+              Create your account to explore a clean, modern, and secure signup experience
+              inspired by professional portfolio design.
+            </p>
+
+            <ul className="feature-list">
+              <li>Modern and responsive interface</li>
+              <li>Real-time email validation</li>
+              <li>Smart password strength checker</li>
+              <li>Clean design with immersive colors</li>
+            </ul>
+          </div>
+
+          <div className="form-panel">
+            <div className="form-card">
+              <h2>Create Account</h2>
+              <div className="form-subtitle">Sign up with a strong email and password</div>
+
+              <form onSubmit={handleSubmit}>
+                <div className="input-group">
+                  <label>Email Address</label>
+                  <input
+                    type="text"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@domain.com"
+                  />
+                  {showEmailError && <div className="error">Please enter a valid email address.</div>}
+                </div>
+
+                <div className="input-group">
+                  <label>Password</label>
+                  <input
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Create a strong password"
+                  />
+
+                  <div className="strength-track">
+                    <div
+                      className="strength-bar"
+                      style={{
+                        width: barWidth,
+                        background: strengthColors[strength]
+                      }}
+                    ></div>
+                  </div>
+
+                  <div
+                    className="strength-label"
+                    style={{ color: strengthColors[strength] === "transparent" ? "#6b7b86" : strengthColors[strength] }}
+                  >
+                    {password.length > 0 ? `Password Strength: ${strengthText[strength]}` : "Password Strength"}
+                  </div>
+
+                  <div className="hint">
+                    Must include at least 6 characters, 1 uppercase letter, and 1 number.
+                  </div>
+                </div>
+
+                <button type="submit" className="submit-btn" disabled={!isFormValid}>
+                  Create Account
+                </button>
+              </form>
+
+              <div className="footer-note">
+                Built using React with smart validation
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<SignupForm />);
+  </script>
+</body>
+</html>
